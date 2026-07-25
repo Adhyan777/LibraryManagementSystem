@@ -74,3 +74,17 @@ def view_books():
 
     for book in books:
         book.display()
+
+def search_book():
+    print("\n========== Search Book ==========")
+
+    book_id = input("Enter Book ID to search: ")
+
+    for book in books:
+        if book.book_id == book_id:
+            print("\nBook Found\n")
+            book.display()
+            return
+
+    print("Book not found.")
+
