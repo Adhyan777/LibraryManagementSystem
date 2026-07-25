@@ -128,3 +128,17 @@ def update_book():
             return
 
     print("Book not found.")
+
+def delete_book():
+    print("\n========== Delete Book ==========")
+
+    book_id = input("Enter Book ID to delete: ")
+
+    for book in books:
+        if book.book_id == book_id:
+            books.remove(book)
+            save_books(books)
+            print("\nBook deleted successfully.")
+            return
+
+    print("Book not found.")
