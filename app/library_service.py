@@ -182,3 +182,21 @@ def return_book():
             return
 
     print("Book not found.")
+
+def library_statistics():
+    print("\n========== Library Statistics ==========")
+
+    total_books = len(books)
+
+    available_books = sum(
+        1 for book in books if book.available_quantity > 0
+    )
+
+    issued_books = sum(
+        book.quantity - book.available_quantity
+        for book in books
+    )
+
+    print(f"Total Book Titles : {total_books}")
+    print(f"Available Books   : {available_books}")
+    print(f"Issued Books      : {issued_books}")
