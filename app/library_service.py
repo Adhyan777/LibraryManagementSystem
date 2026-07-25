@@ -142,3 +142,23 @@ def delete_book():
             return
 
     print("Book not found.")
+
+def issue_book():
+    print("\n========== Issue Book ==========")
+
+    book_id = input("Enter Book ID: ")
+
+    for book in books:
+        if book.book_id == book_id:
+
+            if book.available_quantity <= 0:
+                print("Book is currently unavailable.")
+                return
+
+            book.available_quantity -= 1
+            save_books(books)
+
+            print("\nBook issued successfully.")
+            return
+
+    print("Book not found.")
