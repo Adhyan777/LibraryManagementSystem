@@ -64,3 +64,13 @@ def add_book():
     save_books(books)
 
     print("\nBook added successfully.")
+
+def view_books():
+    print("\n========== Library Books ==========")
+
+    if not books:
+        print("No books available.")
+        return
+
+    for book in books:
+        book.display()
