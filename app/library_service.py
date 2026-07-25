@@ -88,3 +88,43 @@ def search_book():
 
     print("Book not found.")
 
+def update_book():
+    print("\n========== Update Book ==========")
+
+    book_id = input("Enter Book ID to update: ")
+
+    for book in books:
+        if book.book_id == book_id:
+
+            title = input("Enter New Title: ")
+            if validate_title(title):
+                book.title = title
+
+            author = input("Enter New Author: ")
+            if validate_author(author):
+                book.author = author
+
+            category = input("Enter New Category: ")
+            if validate_category(category):
+                book.category = category
+
+            isbn = input("Enter New ISBN: ")
+            if validate_isbn(isbn):
+                book.isbn = isbn
+
+            quantity = input("Enter New Quantity: ")
+            if validate_quantity(quantity):
+                difference = int(quantity) - book.quantity
+                book.quantity = int(quantity)
+                book.available_quantity += difference
+
+            published_year = input("Enter New Published Year: ")
+            if validate_published_year(published_year):
+                book.published_year = int(published_year)
+
+            save_books(books)
+
+            print("\nBook updated successfully.")
+            return
+
+    print("Book not found.")
