@@ -162,3 +162,23 @@ def issue_book():
             return
 
     print("Book not found.")
+
+def return_book():
+    print("\n========== Return Book ==========")
+
+    book_id = input("Enter Book ID: ")
+
+    for book in books:
+        if book.book_id == book_id:
+
+            if book.available_quantity >= book.quantity:
+                print("All book copies are already available.")
+                return
+
+            book.available_quantity += 1
+            save_books(books)
+
+            print("\nBook returned successfully.")
+            return
+
+    print("Book not found.")
